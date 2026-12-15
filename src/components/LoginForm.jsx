@@ -38,7 +38,7 @@ export default function LoginForm({ onLoginSuccess }) {
         return;
       }
 
-      const loginEmail = profile.email || `${profile.username}@aura.local`;
+      const loginEmail = profile.email || `${profile.username}@aura.com`;
 
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
         email: loginEmail,
