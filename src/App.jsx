@@ -316,24 +316,27 @@ export default function App() {
         </main>
 
         <ActiveUsersSidebar
-          currentUser={currentProfile}
-          profiles={profiles}
-          onSelectUser={openUserProfile}
-          onStartPrivateChat={(member) => {
-            setActiveChatRecipientId(member.id);
-            setActiveView("main");
-          }}
-        />
+        currentUser={currentProfile}
+        profiles={profiles}
+        onSelectUser={openUserProfile}
+        onStartPrivateChat={(member) => {
+        const targetId = typeof member === "string" ? member : member?.id;
+        if (!targetId) return;
+        setActiveChatRecipientId(targetId);
+        setChatOpenNonce((n) => n + 1);
+  }}
+/>
       </div>
 
       <ChatWidget
-        currentUser={currentProfile}
-        profiles={profiles}
-        messages={messages}
-        activeRecipientId={activeChatRecipientId}
-        onSelectRecipient={setActiveChatRecipientId}
-        onMessagesChanged={() => loadAllAppData(currentProfile.id)}
-      />
+      currentUser={currentProfile}
+      profiles={profiles}
+      messages={messages}
+      activeRecipientId={activeChatRecipientId}
+      openNonce={chatOpenNonce}
+      onSelectRecipient={setActiveChatRecipientId}
+      onMessagesChanged={() => loadAllAppData(currentProfile.id)}
+/>
     </div>
   );
 }

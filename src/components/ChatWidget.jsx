@@ -6,6 +6,7 @@ export default function ChatWidget({
   profiles,
   messages,
   activeRecipientId,
+  openNonce,
   onSelectRecipient,
   onMessagesChanged,
 }) {
@@ -30,14 +31,13 @@ export default function ChatWidget({
 
   // Dışarıdan (örneğin sağ listedeki "Mesaj" butonundan) kişi seçilirse özel sohbeti aç
   useEffect(() => {
-    if (activeRecipientId) {
-      setMode("private");
-      setIsOpen(true);
-      setUnreadSenderIds((prev) =>
-        prev.filter((id) => id !== activeRecipientId)
-      );
-    }
-  }, [activeRecipientId]);
+  if (!activeRecipientId) return;
+  setMode("private");
+  setIsOpen(true);
+  setUnreadSenderIds((prev) =>
+    prev.filter((id) => id !== activeRecipientId)
+  );
+}, [activeRecipientId, openNonce]);
 
   // Yeni özel mesaj geldiğinde gönderenin görselli balon butonunu ekle
   useEffect(() => {
