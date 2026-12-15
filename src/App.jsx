@@ -23,6 +23,7 @@ export default function App() {
   const [activeView, setActiveView] = useState("main"); // "main" | "profile" | "admin"
   const [selectedProfileId, setSelectedProfileId] = useState(null);
   const [activeChatRecipientId, setActiveChatRecipientId] = useState(null);
+  const [chatOpenNonce, setChatOpenNonce] = useState(0);//UYE LISTESINDE CHAT ACILMASI ICIN COUNTER
 
   const handleForceKickout = useCallback(async () => {
     await supabase.auth.signOut();
