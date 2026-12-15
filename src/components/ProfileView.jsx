@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
+const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}default-avatar.png`;
 
 export default function ProfileView({
   profile,
@@ -23,6 +24,7 @@ export default function ProfileView({
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordStatus, setPasswordStatus] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
+  
 
   if (!profile) {
     return <p>Profil bulunamadı.</p>;
