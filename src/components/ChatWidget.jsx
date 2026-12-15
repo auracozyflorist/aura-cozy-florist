@@ -128,15 +128,15 @@ export default function ChatWidget({
   return (
     <div
       style={{
-        position: "fixed",
-        right: "20px",
-        bottom: "20px",
-        zIndex: 50,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-        gap: "10px",
-      }}
+  width: "56px",
+  height: "56px",
+  borderRadius: "50%",
+  padding: 0,
+  fontSize: "1.35rem",
+  backgroundColor: "#d96b8a",
+  color: "#ffffff",
+  boxShadow: "0 6px 18px rgba(217, 107, 138, 0.35)",
+}}
     >
       {isOpen && (
         <div
@@ -226,7 +226,8 @@ export default function ChatWidget({
             )}
           </div>
 
-          <form onSubmit={handleSendMessage} style={{ display: "flex", gap: "6px" }}>
+          <form onSubmit={handleSendMessage} style={{ display: "flex", flexDirection: "row", gap: "8px" }}
+>
             <input
               type="text"
               placeholder="Mesaj yaz..."

@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { supabase, getRememberPreference, setRememberPreference } from "../supabaseClient";
 
+
 export default function LoginForm({ onLoginSuccess }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(getRememberPreference());
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -58,6 +60,18 @@ export default function LoginForm({ onLoginSuccess }) {
   }
 
   return (
+    <div
+      style={{
+        maxWidth: "400px",
+        margin: "80px auto",
+        background: "#ffffff",
+        padding: "32px",
+        borderRadius: "20px",
+        border: "1px solid #f0dce3",
+        boxShadow: "0 12px 30px rgba(217, 107, 138, 0.12)",
+      }}
+    >
+    
     <form onSubmit={handleSubmit}>
       <h2>AURA Loncası Giriş</h2>
 
@@ -102,5 +116,6 @@ export default function LoginForm({ onLoginSuccess }) {
         {loading ? "Giriş yapılıyor..." : "Giriş Yap"}
       </button>
     </form>
+    </div>
   );
-}
+  }
