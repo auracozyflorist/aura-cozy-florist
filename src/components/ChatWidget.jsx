@@ -81,7 +81,9 @@ export default function ChatWidget({
   const visibleMessages = useMemo(() => {
     if (!currentUser?.id) return [];
     if (mode === "general") {
-      return messages.filter((m) => m.recipient_id === null);
+      return messages.filter(
+        (m) => m.recipient_id === null || m.recipient_id === "" || !m.recipient_id
+      );
     }
     if (!activeRecipientId) return [];
     return messages.filter(
@@ -128,15 +130,16 @@ export default function ChatWidget({
   return (
     <div
       style={{
-  width: "56px",
-  height: "56px",
-  borderRadius: "50%",
-  padding: 0,
-  fontSize: "1.35rem",
-  backgroundColor: "#d96b8a",
-  color: "#ffffff",
-  boxShadow: "0 6px 18px rgba(217, 107, 138, 0.35)",
-}}
+        position: "fixed",
+        right: "20px",
+        bottom: "20px",
+        left: "auto",
+        zIndex: 9999,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-end",
+        gap: "10px",
+      }}
     >
       {isOpen && (
         <div
@@ -226,8 +229,10 @@ export default function ChatWidget({
             )}
           </div>
 
-          <form onSubmit={handleSendMessage} style={{ display: "flex", flexDirection: "row", gap: "8px" }}
->
+          <form
+            onSubmit={handleSendMessage}
+            style={{ display: "flex", flexDirection: "row", gap: "8px" }}
+          >
             <input
               type="text"
               placeholder="Mesaj yaz..."
@@ -284,6 +289,9 @@ export default function ChatWidget({
             borderRadius: "50%",
             cursor: "pointer",
             fontWeight: "bold",
+            backgroundColor: "#d96b8a",
+            color: "#ffffff",
+            boxShadow: "0 6px 18px rgba(217, 107, 138, 0.35)",
           }}
         >
           💬
