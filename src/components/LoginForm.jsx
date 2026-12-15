@@ -1,14 +1,12 @@
 import { useState } from "react";
 import { supabase, getRememberPreference, setRememberPreference } from "../supabaseClient";
 
-
 export default function LoginForm({ onLoginSuccess }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(getRememberPreference());
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
-  
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -19,7 +17,6 @@ export default function LoginForm({ onLoginSuccess }) {
       const cleanUsername = username.trim().toLowerCase();
       if (!cleanUsername || !password) {
         setErrorMsg("Kullanıcı adı ve şifre zorunludur.");
-        setLoading(false);
         return;
       }
 
@@ -34,7 +31,6 @@ export default function LoginForm({ onLoginSuccess }) {
 
       if (profileError || !profile) {
         setErrorMsg("Kullanıcı adı veya şifre hatalı.");
-        setLoading(false);
         return;
       }
 
@@ -47,7 +43,6 @@ export default function LoginForm({ onLoginSuccess }) {
 
       if (authError) {
         setErrorMsg("Kullanıcı adı veya şifre hatalı.");
-        setLoading(false);
         return;
       }
 
@@ -136,9 +131,9 @@ export default function LoginForm({ onLoginSuccess }) {
           Beni Hatırla
         </label>
 
-        {error && (
+        {errorMsg && (
           <p style={{ color: "#c55676", fontSize: "0.85rem", margin: 0 }}>
-            {error}
+            {errorMsg}
           </p>
         )}
 
