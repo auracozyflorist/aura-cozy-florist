@@ -309,7 +309,7 @@ article > div:first-child {
 }
 
 article img {
-  border-radius: 50%;
+  border-radius: 0%;
   object-fit: cover;
   border: 1.5px solid var(--pink-light);
 }
