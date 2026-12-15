@@ -1,6 +1,30 @@
 import { useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
 
+async function extractFunctionError(error, data, fallbackMessage) {
+  if (data?.error) return data.error;
+
+  if (error?.context && typeof error.context.json === "function") {
+    try {
+      const errBody = await error.context.json();
+      if (errBody?.error) return errBody.error;
+    } catch {
+      // JSON parse edilemezse metin veya varsayılan mesaja düş
+    }
+  }
+
+  if (error?.context && typeof error.context.text === "function") {
+    try {
+      const errText = await error.context.text();
+      if (errText) return errText;
+    } catch {
+      // Yoksay
+    }
+  }
+
+  return error?.message || fallbackMessage;
+}
+
 export default function AdminPanel({
   currentUser,
   profiles,
@@ -65,7 +89,7 @@ export default function AdminPanel({
       setFeedback(`"${cleanName}" kataloğa eklendi.`);
       await onDataChanged?.();
     } catch (err) {
-      setFeedback(err.message || "Çiçek eklenemedi.");
+      setFeedback(err?.message || "Çiçek eklenemedi.");
     } finally {
       setAddingFlower(false);
     }
@@ -97,16 +121,18 @@ export default function AdminPanel({
         },
       });
 
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      if (error || data?.error) {
+        const msg = await extractFunctionError(error, data, "Üye oluşturulamadı.");
+        throw new Error(msg);
+      }
 
       setNewUsername("");
       setNewPassword("");
       setNewRole("member");
-      setFeedback("Yeni üye hesabı oluşturuldu.");
+      setFeedback("Yeni hesap oluşturuldu.");
       await onDataChanged?.();
     } catch (err) {
-      setFeedback(err.message || "Üye oluşturulamadı.");
+      setFeedback(err?.message || "Üye oluşturulamadı.");
     } finally {
       setCreatingUser(false);
     }
@@ -124,13 +150,15 @@ export default function AdminPanel({
         },
       });
 
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      if (error || data?.error) {
+        const msg = await extractFunctionError(error, data, "Üye silinemedi.");
+        throw new Error(msg);
+      }
 
       setFeedback(`"${member.username}" silindi ve oturumu sonlandırıldı.`);
       await onDataChanged?.();
     } catch (err) {
-      setFeedback(err.message || "Üye silinemedi.");
+      setFeedback(err?.message || "Üye silinemedi.");
     }
   }
 
