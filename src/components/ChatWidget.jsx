@@ -15,7 +15,7 @@ export default function ChatWidget({
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [unreadSenderIds, setUnreadSenderIds] = useState([]);
-  const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}default-avatar.png`;
+  const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.jpg`;
 
   const otherMembers = useMemo(
     () => profiles.filter((p) => p.id !== currentUser?.id),

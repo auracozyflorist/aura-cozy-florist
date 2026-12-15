@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../supabaseClient";
 
-const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.png`;
+const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.jpg`;
 
 export default function ActiveUsersSidebar({
   currentUser,
@@ -96,7 +96,7 @@ export default function ActiveUsersSidebar({
                 width={32}
                 height={32}
                 onError={(e) => {
-                  if (!e.currentTarget.src.endsWith("/anonym_photo.png")) {
+                  if (!e.currentTarget.src.endsWith("/anonym_photo.jpg")) {
                     e.currentTarget.src = DEFAULT_AVATAR_URL;
                   }
                 }}

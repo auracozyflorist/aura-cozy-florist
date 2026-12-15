@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
-const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.png`;
+const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.jpg`;
 
 export default function ProfileView({
   profile,
@@ -187,7 +187,7 @@ export default function ProfileView({
     width={96}
     height={96}
     onError={(e) => {
-      if (!e.currentTarget.src.endsWith("/anonym_photo.png")) {
+      if (!e.currentTarget.src.endsWith("/anonym_photo.jpg")) {
         e.currentTarget.src = DEFAULT_AVATAR_URL;
       }
     }}
