@@ -112,6 +112,20 @@ button {
   box-shadow: 0 2px 8px rgba(217, 107, 138, 0.22);
 }
 
+button:hover:not(:disabled):not(.avatar-upload-btn) { /* profil fotografi ekleme butonu gotunusu*/
+  background-color: var(--pink-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 107, 138, 0.3);
+}
+
+.avatar-upload-btn:hover,
+.avatar-upload-btn:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 button:hover:not(:disabled) {
   background-color: var(--pink-primary-hover);
   transform: translateY(-1px);

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "../supabaseClient";
 
+const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.png`;
+
 export default function ActiveUsersSidebar({
   currentUser,
   profiles,
@@ -60,11 +62,21 @@ export default function ActiveUsersSidebar({
   return (
     <aside>
       <h3>Lonca Üyeleri</h3>
-      <ul>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {sortedProfiles.map((member) => {
           const isOnline = onlineIds.has(member.id);
+          const avatarSrc = member.avatar_url?.trim() || DEFAULT_AVATAR_URL;
+
           return (
-            <li key={member.id}>
+            <li
+              key={member.id}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                marginBottom: "8px",
+              }}
+            >
               <span
                 aria-label={isOnline ? "Çevrimiçi" : "Çevrimdışı"}
                 title={isOnline ? "Çevrimiçi" : "Çevrimdışı"}
@@ -73,13 +85,47 @@ export default function ActiveUsersSidebar({
                   width: "10px",
                   height: "10px",
                   borderRadius: "50%",
-                  marginRight: "8px",
+                  flexShrink: 0,
                   backgroundColor: isOnline ? "#16a34a" : "#9ca3af",
                 }}
               />
-              <button type="button" onClick={() => onSelectUser?.(member.id)}>
+
+              <img
+                src={avatarSrc}
+                alt={member.username}
+                width={32}
+                height={32}
+                onError={(e) => {
+                  if (!e.currentTarget.src.endsWith("/anonym_photo.png")) {
+                    e.currentTarget.src = DEFAULT_AVATAR_URL;
+                  }
+                }}
+                style={{
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "50%",
+                  objectFit: "cover",
+                  background: "none",
+                  backgroundColor: "transparent",
+                  display: "block",
+                  flexShrink: 0,
+                }}
+              />
+
+              <button
+                type="button"
+                onClick={() => onSelectUser?.(member.id)}
+                style={{
+                  background: "none",
+                  backgroundColor: "transparent",
+                  border: "none",
+                  padding: 0,
+                  cursor: "pointer",
+                }}
+              >
                 {member.username}
               </button>
+
               {member.id !== currentUser?.id && (
                 <button
                   type="button"

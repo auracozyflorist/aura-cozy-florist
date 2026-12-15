@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { supabase } from "../supabaseClient";
-const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}default-avatar.png`;
+const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}anonym_photo.png`;
 
 export default function ProfileView({
   profile,
@@ -164,35 +164,44 @@ export default function ProfileView({
 
       <div>
         <button
-          type="button"
-          onClick={() => isOwnProfile && avatarInputRef.current?.click()}
-          disabled={!isOwnProfile || uploadingAvatar}
-          title={
-            isOwnProfile
-              ? "Profil fotoğrafını değiştirmek için tıkla"
-              : profile.username
-          }
-        >
-          <img
-  src={profile.avatar_url?.trim() || DEFAULT_AVATAR_URL}
-  alt={profile.username}
-  width={96}
-  height={96}
-  onError={(e) => {
-    if (e.currentTarget.src !== DEFAULT_AVATAR_URL) {
-      e.currentTarget.src = DEFAULT_AVATAR_URL;
-    }
-  }}
+  type="button"
+  className="avatar-upload-btn"
+  onClick={() => isOwnProfile && avatarInputRef.current?.click()}
+  disabled={!isOwnProfile || uploadingAvatar}
+  title={
+    isOwnProfile
+      ? "Profil fotoğrafını değiştirmek için tıkla"
+      : profile.username
+  }
   style={{
-    width: "96px",
-    height: "96px",
-    borderRadius: "50%",
-    objectFit: "cover",
+    background: "none",
     backgroundColor: "transparent",
-    display: "block",
+    border: "none",
+    padding: 0,
+    cursor: isOwnProfile ? "pointer" : "default",
   }}
-/>
-        </button>
+>
+  <img
+    src={profile.avatar_url?.trim() || DEFAULT_AVATAR_URL}
+    alt={profile.username}
+    width={96}
+    height={96}
+    onError={(e) => {
+      if (!e.currentTarget.src.endsWith("/anonym_photo.png")) {
+        e.currentTarget.src = DEFAULT_AVATAR_URL;
+      }
+    }}
+    style={{
+      width: "96px",
+      height: "96px",
+      borderRadius: "50%",
+      objectFit: "cover",
+      background: "none",
+      backgroundColor: "transparent",
+      display: "block",
+    }}
+  />
+</button>
 
         {isOwnProfile && (
           <>
