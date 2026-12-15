@@ -71,38 +71,63 @@ export default function LoginForm({ onLoginSuccess }) {
         boxShadow: "0 12px 30px rgba(217, 107, 138, 0.12)",
       }}
     >
-    
-    <form onSubmit={handleSubmit}>
-      <h2>AURA Loncası Giriş</h2>
+      <h2 style={{ textAlign: "center", marginBottom: "20px" }}>
+        AURA Cozy Florist
+      </h2>
 
-      {errorMsg && <p role="alert">{errorMsg}</p>}
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "14px",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <label
+            htmlFor="username"
+            style={{ fontSize: "0.88rem", fontWeight: 600 }}
+          >
+            Kullanıcı Adı
+          </label>
+          <input
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Kullanıcı adınız"
+            required
+            style={{ width: "100%" }}
+          />
+        </div>
 
-      <div>
-        <label htmlFor="username">Kullanıcı Adı</label>
-        <input
-          id="username"
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          autoComplete="username"
-          required
-        />
-      </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <label
+            htmlFor="password"
+            style={{ fontSize: "0.88rem", fontWeight: 600 }}
+          >
+            Şifre
+          </label>
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Şifreniz"
+            required
+            style={{ width: "100%" }}
+          />
+        </div>
 
-      <div>
-        <label htmlFor="password">Şifre</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
-          required
-        />
-      </div>
-
-      <div>
-        <label>
+        <label
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "8px",
+            fontSize: "0.86rem",
+            cursor: "pointer",
+          }}
+        >
           <input
             type="checkbox"
             checked={rememberMe}
@@ -110,12 +135,21 @@ export default function LoginForm({ onLoginSuccess }) {
           />
           Beni Hatırla
         </label>
-      </div>
 
-      <button type="submit" disabled={loading}>
-        {loading ? "Giriş yapılıyor..." : "Giriş Yap"}
-      </button>
-    </form>
+        {error && (
+          <p style={{ color: "#c55676", fontSize: "0.85rem", margin: 0 }}>
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={loading}
+          style={{ width: "100%", marginTop: "4px", padding: "11px" }}
+        >
+          {loading ? "Giriş yapılıyor..." : "Giriş Yap"}
+        </button>
+      </form>
     </div>
   );
-  }
+}
