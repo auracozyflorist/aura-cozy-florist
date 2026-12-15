@@ -172,11 +172,24 @@ export default function ProfileView({
           }
         >
           <img
-            src={profile.avatar_url || "https://placehold.co/96x96?text=AURA"}
-            alt={profile.username}
-            width={96}
-            height={96}
-          />
+  src={profile.avatar_url?.trim() || DEFAULT_AVATAR_URL}
+  alt={profile.username}
+  width={96}
+  height={96}
+  onError={(e) => {
+    if (e.currentTarget.src !== DEFAULT_AVATAR_URL) {
+      e.currentTarget.src = DEFAULT_AVATAR_URL;
+    }
+  }}
+  style={{
+    width: "96px",
+    height: "96px",
+    borderRadius: "50%",
+    objectFit: "cover",
+    backgroundColor: "transparent",
+    display: "block",
+  }}
+/>
         </button>
 
         {isOwnProfile && (

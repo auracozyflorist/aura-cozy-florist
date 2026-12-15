@@ -15,6 +15,7 @@ export default function ChatWidget({
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [unreadSenderIds, setUnreadSenderIds] = useState([]);
+  const DEFAULT_AVATAR_URL = `${import.meta.env.BASE_URL}default-avatar.png`;
 
   const otherMembers = useMemo(
     () => profiles.filter((p) => p.id !== currentUser?.id),
@@ -253,31 +254,48 @@ export default function ChatWidget({
 
       {/* Ana sohbet balonu ve yeni özel mesaj gönderenlerin görselli butonları */}
       <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-        {unreadSenders.map((sender) => (
-          <button
-            key={sender.id}
-            type="button"
-            onClick={() => handleOpenSenderChat(sender.id)}
-            title={`${sender.username} özel mesaj gönderdi`}
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "50%",
-              padding: 0,
-              overflow: "hidden",
-              border: "2px solid #2563eb",
-              cursor: "pointer",
-            }}
-          >
-            <img
-              src={sender.avatar_url || "https://placehold.co/48x48?text=DM"}
-              alt={sender.username}
-              width={48}
-              height={48}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          </button>
-        ))}
+        {unreadSenders.map((sender) => {
+  const avatarSrc = sender.avatar_url?.trim() || DEFAULT_AVATAR_URL;
+  return (
+    <button
+      key={sender.id}
+      type="button"
+      onClick={() => handleOpenSenderChat(sender.id)}
+      title={`${sender.username} size özel mesaj gönderdi`}
+      aria-label={`${sender.username} özel mesaj balonu`}
+      style={{
+        width: "46px",
+        height: "46px",
+        borderRadius: "50%",
+        padding: 0,
+        overflow: "hidden",
+        border: "1px solid #d1d5db",
+        backgroundColor: "transparent",
+        boxShadow: "0 4px 12px rgba(0, 0, 0, 0.14)",
+        cursor: "pointer",
+        flexShrink: 0,
+      }}
+    >
+      <img
+        src={avatarSrc}
+        alt={sender.username}
+        width={46}
+        height={46}
+        onError={(e) => {
+          if (e.currentTarget.src !== DEFAULT_AVATAR_URL) {
+            e.currentTarget.src = DEFAULT_AVATAR_URL;
+          }
+        }}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          display: "block",
+        }}
+      />
+    </button>
+  );
+})}
 
         <button
           type="button"
